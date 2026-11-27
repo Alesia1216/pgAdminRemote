@@ -1,0 +1,117 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <record model="ir.ui.view" id="parque_bomberos_parque_list">
+      <field name="name">Parque List</field>
+      <field name="model">parque_bomberos.parque</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="m2"/>
+          <field name="localidad"/>
+          <field name="direccion"/>
+          <field name="fechaInauguracion"/>
+          <field name="clausurado"/>
+          <field name="bomberos_ids"/>
+          <field name="camiones_ids"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- actions opening views on models -->
+    <record model="ir.actions.act_window" id="parque_bomberos_parque">
+      <field name="name">Parque Window</field>
+      <field name="res_model">parque_bomberos.parque</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+
+
+    <!-- explicit list view definition -->
+    <record model="ir.ui.view" id="parque_bomberos_bombero_list">
+      <field name="name">Bombero List</field>
+      <field name="model">parque_bomberos.bombero</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="edad"/>
+          <field name="fecha_nacimiento"/>
+          <field name="sexo"/>
+          <field name="veterano"/>
+          <field name="parque_id"/>
+          <field name="camion_id"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- actions opening views on models -->
+        <record model="ir.actions.act_window" id="parque_bomberos_bombero">
+          <field name="name">Bombero Window</field>
+          <field name="res_model">parque_bomberos.bombero</field>
+          <field name="view_mode">list,form</field>
+        </record>
+
+
+    <!-- explicit list view definition -->
+    <record model="ir.ui.view" id="parque_bomberos_camion_list">
+      <field name="name">Camion List</field>
+      <field name="model">parque_bomberos.camion</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>          
+          <field name="matricula"/>
+          <field name="color"/>
+          <field name="capacidadLitros"/>
+          <field name="revisado"/>
+          <field name="tipo"/>
+          <field name="parque_id"/>
+          <field name="bomberos_ids"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- actions opening views on models -->
+        <record model="ir.actions.act_window" id="parque_bomberos_camion">
+          <field name="name">Camion Window</field>
+          <field name="res_model">parque_bomberos.camion</field>
+          <field name="view_mode">list,form</field>
+        </record>
+
+
+
+    <!-- server action to the one above -->
+    <!--
+    <record model="ir.actions.server" id="aac__bibloteca.action_server">
+      <field name="name">AAC_Bibloteca server</field>
+      <field name="model_id" ref="model_aac__bibloteca_aac__bibloteca"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+    -->
+
+
+    <!-- Top menu item -->
+    <menuitem name="parque_bomberos" id="parque_bomberos.menu_root"/>
+
+    <!-- menu categories -->
+    <menuitem name="Paque" id="parque_bomberos.menu_1" parent="parque_bomberos.menu_root" action="parque_bomberos.parque_bomberos_parque"/>
+    <menuitem name="Bombero" id="parque_bomberos.menu_2" parent="parque_bomberos.menu_root" action="parque_bomberos.parque_bomberos_bombero"/>
+    <menuitem name="Camion" id="parque_bomberos.menu_3" parent="parque_bomberos.menu_root" action="parque_bomberos.parque_bomberos_camion"/>
+
+    <!-- actions
+    <menuitem name="Libro" id="aac__bibloteca.menu_1_list" parent="aac__bibloteca.menu_1"
+              action="aac__bibloteca.aac_bibloteca_libro"/>
+    <menuitem name="Autor" id="aac__bibloteca.menu_2_list" parent="aac__bibloteca.menu_2"
+              action="aac__bibloteca.aac_bibloteca_autor"/>
+    <menuitem name="Editorial" id="aac__bibloteca.menu_3_list" parent="aac__bibloteca.menu_3"
+              action="aac__bibloteca.aac_bibloteca_editorial"/>
+    -->
+  </data>
+</odoo>

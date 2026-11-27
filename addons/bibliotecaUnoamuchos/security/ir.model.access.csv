@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_biblioteca_editorial_admin,bibliotecaunoamuchos.editorial admin,model_bibliotecaunoamuchos_editorial,group_biblioteca_admin,1,1,1,1
+access_biblioteca_autor_admin,bibliotecaunoamuchos.autor admin,model_bibliotecaunoamuchos_autor,group_biblioteca_admin,1,1,1,1
+access_biblioteca_libro_admin,bibliotecaunoamuchos.libro admin,model_bibliotecaunoamuchos_libro,group_biblioteca_admin,1,1,1,1

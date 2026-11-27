@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Categoría del módulo -->
+    <record id="module_category_biblioteca_unoamuchos" model="ir.module.category">
+        <field name="name">Biblioteca 1:N</field>
+        <field name="description">Gestión de autores, libros y editoriales.</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Privilegio (Odoo 19): agrupa los grupos del módulo en Ajustes › Usuarios -->
+    <record id="res_groups_privilege_biblioteca_unoamuchos" model="res.groups.privilege">
+        <field name="name">Biblioteca 1:N</field>
+        <field name="category_id" ref="module_category_biblioteca_unoamuchos"/>
+    </record>
+
+    <!-- Grupo Administrador: permisos totales sobre los tres modelos -->
+    <record id="group_biblioteca_admin" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="privilege_id" ref="res_groups_privilege_biblioteca_unoamuchos"/>
+        <field name="comment">Acceso total (lectura, escritura, creación y borrado) a libros, autores y editoriales.</field>
+    </record>
+
+    <!-- Se asigna el grupo al usuario administrador (en Odoo 19 el campo es group_ids) -->
+    <record id="base.user_admin" model="res.users">
+        <field name="group_ids" eval="[(4, ref('group_biblioteca_admin'))]"/>
+    </record>
+</odoo>

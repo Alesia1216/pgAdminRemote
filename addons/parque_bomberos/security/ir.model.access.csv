@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_parque_bomberos_parque,parque_bomberos.parque,model_parque_bomberos_parque,base.group_user,1,1,1,1
+access_parque_bomberos_bombero,parque_bomberos.bombero,model_parque_bomberos_bombero,base.group_user,1,1,1,1
+access_parque_bomberos_camion,parque_bomberos.camion,model_parque_bomberos_camion,base.group_user,1,1,1,1

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ===================== EDITORIALES (5) ===================== -->
+        <record id="demo_editorial_alfaguara" model="bibliotecaunoamuchos.editorial">
+            <field name="name">Alfaguara</field>
+            <field name="ciudad">Madrid</field>
+            <field name="pais_id" ref="base.es"/>
+            <field name="telefono">+34 91 000 00 01</field>
+            <field name="email">info@alfaguara.example.com</field>
+            <field name="web">https://www.alfaguara.example.com</field>
+        </record>
+        <record id="demo_editorial_anagrama" model="bibliotecaunoamuchos.editorial">
+            <field name="name">Anagrama</field>
+            <field name="ciudad">Barcelona</field>
+            <field name="pais_id" ref="base.es"/>
+            <field name="telefono">+34 93 000 00 02</field>
+            <field name="email">info@anagrama.example.com</field>
+            <field name="web">https://www.anagrama.example.com</field>
+        </record>
+        <record id="demo_editorial_plaza" model="bibliotecaunoamuchos.editorial">
+            <field name="name">Plaza &amp; Janés</field>
+            <field name="ciudad">Barcelona</field>
+            <field name="pais_id" ref="base.es"/>
+            <field name="telefono">+34 93 000 00 03</field>
+            <field name="email">info@plazajanes.example.com</field>
+            <field name="web">https://www.plazajanes.example.com</field>
+        </record>
+        <record id="demo_editorial_sm" model="bibliotecaunoamuchos.editorial">
+            <field name="name">Ediciones SM</field>
+            <field name="ciudad">Madrid</field>
+            <field name="pais_id" ref="base.es"/>
+            <field name="telefono">+34 91 000 00 04</field>
+            <field name="email">info@ediciones-sm.example.com</field>
+            <field name="web">https://www.ediciones-sm.example.com</field>
+        </record>
+        <record id="demo_editorial_planeta" model="bibliotecaunoamuchos.editorial">
+            <field name="name">Editorial Planeta</field>
+            <field name="ciudad">Barcelona</field>
+            <field name="pais_id" ref="base.es"/>
+            <field name="telefono">+34 93 000 00 05</field>
+            <field name="email">info@planeta.example.com</field>
+            <field name="web">https://www.planeta.example.com</field>
+        </record>
+
+        <!-- ======================= AUTORES (5) ======================= -->
+        <record id="demo_autor_garcia_marquez" model="bibliotecaunoamuchos.autor">
+            <field name="name">Gabriel García Márquez</field>
+            <field name="nacionalidad_id" ref="base.co"/>
+            <field name="fecha_nacimiento">1927-03-06</field>
+            <field name="biografia">Escritor y periodista colombiano, máximo exponente del realismo mágico. Premio Nobel de Literatura en 1982.</field>
+        </record>
+        <record id="demo_autor_allende" model="bibliotecaunoamuchos.autor">
+            <field name="name">Isabel Allende</field>
+            <field name="nacionalidad_id" ref="base.cl"/>
+            <field name="fecha_nacimiento">1942-08-02</field>
+            <field name="biografia">Escritora chilena, una de las autoras en lengua española más leídas del mundo.</field>
+        </record>
+        <record id="demo_autor_cortazar" model="bibliotecaunoamuchos.autor">
+            <field name="name">Julio Cortázar</field>
+            <field name="nacionalidad_id" ref="base.ar"/>
+            <field name="fecha_nacimiento">1914-08-26</field>
+            <field name="biografia">Escritor argentino, referente del cuento fantástico y de la narrativa experimental del siglo XX.</field>
+        </record>
+        <record id="demo_autor_gallego" model="bibliotecaunoamuchos.autor">
+            <field name="name">Laura Gallego</field>
+            <field name="nacionalidad_id" ref="base.es"/>
+            <field name="fecha_nacimiento">1977-10-11</field>
+            <field name="biografia">Escritora valenciana de literatura fantástica infantil y juvenil.</field>
+        </record>
+        <record id="demo_autor_marias" model="bibliotecaunoamuchos.autor">
+            <field name="name">Javier Marías</field>
+            <field name="nacionalidad_id" ref="base.es"/>
+            <field name="fecha_nacimiento">1951-09-20</field>
+            <field name="biografia">Novelista, traductor y ensayista español, miembro de la Real Academia Española.</field>
+        </record>
+
+        <!-- ======================= LIBROS (5) ======================== -->
+        <!-- Alfaguara publica 2 libros: se ve bien el 1:N en la ficha de la editorial -->
+        <record id="demo_libro_cien_anios" model="bibliotecaunoamuchos.libro">
+            <field name="name">Cien años de soledad</field>
+            <field name="isbn">978-84-204-0001-0</field>
+            <field name="anio_publicacion">1967</field>
+            <field name="paginas">471</field>
+            <field name="precio">19.90</field>
+            <field name="genero">novela</field>
+            <field name="sinopsis">La saga de la familia Buendía a lo largo de siete generaciones en el mítico pueblo de Macondo.</field>
+            <field name="editorial_id" ref="demo_editorial_alfaguara"/>
+            <field name="autor_id" ref="demo_autor_garcia_marquez"/>
+        </record>
+        <record id="demo_libro_rayuela" model="bibliotecaunoamuchos.libro">
+            <field name="name">Rayuela</field>
+            <field name="isbn">978-84-204-0002-7</field>
+            <field name="anio_publicacion">1963</field>
+            <field name="paginas">600</field>
+            <field name="precio">22.00</field>
+            <field name="genero">novela</field>
+            <field name="sinopsis">Novela experimental que puede leerse en varios órdenes, entre París y Buenos Aires.</field>
+            <field name="editorial_id" ref="demo_editorial_alfaguara"/>
+            <field name="autor_id" ref="demo_autor_cortazar"/>
+        </record>
+        <record id="demo_libro_casa_espiritus" model="bibliotecaunoamuchos.libro">
+            <field name="name">La casa de los espíritus</field>
+            <field name="isbn">978-84-204-0003-4</field>
+            <field name="anio_publicacion">1982</field>
+            <field name="paginas">496</field>
+            <field name="precio">21.50</field>
+            <field name="genero">novela</field>
+            <field name="sinopsis">La historia de la familia Trueba a través de varias generaciones y de la convulsa historia de un país.</field>
+            <field name="editorial_id" ref="demo_editorial_plaza"/>
+            <field name="autor_id" ref="demo_autor_allende"/>
+        </record>
+        <record id="demo_libro_idhun" model="bibliotecaunoamuchos.libro">
+            <field name="name">Memorias de Idhún: La Resistencia</field>
+            <field name="isbn">978-84-204-0004-1</field>
+            <field name="anio_publicacion">2004</field>
+            <field name="paginas">448</field>
+            <field name="precio">18.95</field>
+            <field name="genero">fantasia</field>
+            <field name="sinopsis">Jack y Victoria se ven arrastrados a un mundo en guerra entre dragones, unicornios y magos.</field>
+            <field name="editorial_id" ref="demo_editorial_sm"/>
+            <field name="autor_id" ref="demo_autor_gallego"/>
+        </record>
+        <record id="demo_libro_corazon_blanco" model="bibliotecaunoamuchos.libro">
+            <field name="name">Corazón tan blanco</field>
+            <field name="isbn">978-84-204-0005-8</field>
+            <field name="anio_publicacion">1992</field>
+            <field name="paginas">280</field>
+            <field name="precio">17.50</field>
+            <field name="genero">novela</field>
+            <field name="sinopsis">Un joven intérprete recién casado descubre los secretos del pasado de su familia.</field>
+            <field name="editorial_id" ref="demo_editorial_anagrama"/>
+            <field name="autor_id" ref="demo_autor_marias"/>
+        </record>
+
+    </data>
+</odoo>
