@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_biblioteca_libro_tree" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.libro.tree</field>
+        <field name="model">bibliotecaunoamuchos.libro</field>
+        <field name="arch" type="xml">
+            <tree string="Libros">
+                <field name="name"/>
+                <field name="autor_id"/>
+                <field name="editorial_id"/>
+                <field name="genero"/>
+                <field name="anio_publicacion"/>
+                <field name="precio" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_libro_form" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.libro.form</field>
+        <field name="model">bibliotecaunoamuchos.libro</field>
+        <field name="arch" type="xml">
+            <form string="Libro">
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Título del libro"/></h1>
+                    </div>
+                    <group>
+                        <group string="Publicación">
+                            <field name="editorial_id"/>
+                            <field name="autor_id"/>
+                            <field name="isbn"/>
+                            <field name="anio_publicacion"/>
+                        </group>
+                        <group string="Detalles">
+                            <field name="genero"/>
+                            <field name="paginas"/>
+                            <field name="precio"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sinopsis">
+                            <field name="sinopsis"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_libro_search" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.libro.search</field>
+        <field name="model">bibliotecaunoamuchos.libro</field>
+        <field name="arch" type="xml">
+            <search string="Buscar libros">
+                <field name="name"/>
+                <field name="isbn"/>
+                <field name="autor_id"/>
+                <field name="editorial_id"/>
+                <separator/>
+                <filter name="f_novela" string="Novela" domain="[('genero', '=', 'novela')]"/>
+                <filter name="f_fantasia" string="Fantasía" domain="[('genero', '=', 'fantasia')]"/>
+                <filter name="f_infantil" string="Infantil y juvenil" domain="[('genero', '=', 'infantil')]"/>
+                <separator/>
+                <filter name="f_archivados" string="Archivados" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_autor" string="Autor" context="{'group_by': 'autor_id'}"/>
+                    <filter name="group_editorial" string="Editorial" context="{'group_by': 'editorial_id'}"/>
+                    <filter name="group_genero" string="Género" context="{'group_by': 'genero'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_libro" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">bibliotecaunoamuchos.libro</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer libro</p>
+        </field>
+    </record>
+</odoo>

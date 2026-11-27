@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de lista -->
+    <record id="view_biblioteca_editorial_tree" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.editorial.tree</field>
+        <field name="model">bibliotecaunoamuchos.editorial</field>
+        <field name="arch" type="xml">
+            <tree string="Editoriales">
+                <field name="name"/>
+                <field name="ciudad"/>
+                <field name="pais_id"/>
+                <field name="telefono"/>
+                <field name="num_libros"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="view_biblioteca_editorial_form" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.editorial.form</field>
+        <field name="model">bibliotecaunoamuchos.editorial</field>
+        <field name="arch" type="xml">
+            <form string="Editorial">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Nombre de la editorial"/></h1>
+                    </div>
+                    <group>
+                        <group string="Ubicación">
+                            <field name="ciudad"/>
+                            <field name="pais_id"/>
+                        </group>
+                        <group string="Contacto">
+                            <field name="telefono"/>
+                            <field name="email" widget="email"/>
+                            <field name="web" widget="url"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Libros publicados">
+                            <field name="libro_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="autor_id"/>
+                                    <field name="anio_publicacion"/>
+                                    <field name="precio"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda -->
+    <record id="view_biblioteca_editorial_search" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.editorial.search</field>
+        <field name="model">bibliotecaunoamuchos.editorial</field>
+        <field name="arch" type="xml">
+            <search string="Buscar editoriales">
+                <field name="name"/>
+                <field name="ciudad"/>
+                <field name="pais_id"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_pais" string="País" context="{'group_by': 'pais_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción que abre las vistas -->
+    <record id="action_biblioteca_editorial" model="ir.actions.act_window">
+        <field name="name">Editoriales</field>
+        <field name="res_model">bibliotecaunoamuchos.editorial</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea la primera editorial</p>
+        </field>
+    </record>
+</odoo>

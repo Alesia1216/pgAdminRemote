@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos de demostración: 5 editoriales, 5 autores y 5 libros.
+     Solo se cargan si la base de datos se creó con "Cargar datos de demostración".
+     Los ISBN, teléfonos, correos y precios son ficticios. -->
+<odoo>
+    <!-- ========== EDITORIALES ========== -->
+    <record id="editorial_catedra" model="bibliotecaunoamuchos.editorial">
+        <field name="name">Cátedra</field>
+        <field name="ciudad">Madrid</field>
+        <field name="pais_id" ref="base.es"/>
+        <field name="telefono">910 000 001</field>
+        <field name="email">info@catedra.example.com</field>
+        <field name="web">https://www.catedra.example.com</field>
+    </record>
+    <record id="editorial_debolsillo" model="bibliotecaunoamuchos.editorial">
+        <field name="name">Debolsillo</field>
+        <field name="ciudad">Barcelona</field>
+        <field name="pais_id" ref="base.es"/>
+        <field name="telefono">930 000 002</field>
+        <field name="email">info@debolsillo.example.com</field>
+        <field name="web">https://www.debolsillo.example.com</field>
+    </record>
+    <record id="editorial_plaza" model="bibliotecaunoamuchos.editorial">
+        <field name="name">Plaza &amp; Janés</field>
+        <field name="ciudad">Barcelona</field>
+        <field name="pais_id" ref="base.es"/>
+        <field name="telefono">930 000 003</field>
+        <field name="email">info@plazajanes.example.com</field>
+        <field name="web">https://www.plazajanes.example.com</field>
+    </record>
+    <record id="editorial_timunmas" model="bibliotecaunoamuchos.editorial">
+        <field name="name">Timun Mas</field>
+        <field name="ciudad">Barcelona</field>
+        <field name="pais_id" ref="base.es"/>
+        <field name="telefono">930 000 004</field>
+        <field name="email">info@timunmas.example.com</field>
+        <field name="web">https://www.timunmas.example.com</field>
+    </record>
+    <record id="editorial_salamandra" model="bibliotecaunoamuchos.editorial">
+        <field name="name">Salamandra</field>
+        <field name="ciudad">Barcelona</field>
+        <field name="pais_id" ref="base.es"/>
+        <field name="telefono">930 000 005</field>
+        <field name="email">info@salamandra.example.com</field>
+        <field name="web">https://www.salamandra.example.com</field>
+    </record>
+
+    <!-- ========== AUTORES ========== -->
+    <record id="autor_cervantes" model="bibliotecaunoamuchos.autor">
+        <field name="name">Miguel de Cervantes</field>
+        <field name="nacionalidad_id" ref="base.es"/>
+        <field name="fecha_nacimiento">1997</field>
+        <field name="biografia">Novelista, poeta y dramaturgo español, autor del Quijote.</field>
+    </record>
+    <record id="autor_garcia_marquez" model="bibliotecaunoamuchos.autor">
+        <field name="name">Gabriel García Márquez</field>
+        <field name="nacionalidad_id" ref="base.co"/>
+        <field name="fecha_nacimiento">1927</field>
+        <field name="biografia">Escritor colombiano, premio Nobel de Literatura en 1982.</field>
+    </record>
+    <record id="autor_allende" model="bibliotecaunoamuchos.autor">
+        <field name="name">Isabel Allende</field>
+        <field name="nacionalidad_id" ref="base.cl"/>
+        <field name="fecha_nacimiento">1942</field>
+        <field name="biografia">Escritora chilena, una de las novelistas en español más leídas.</field>
+    </record>
+    <record id="autor_pratchett" model="bibliotecaunoamuchos.autor">
+        <field name="name">Terry Pratchett</field>
+        <field name="nacionalidad_id" ref="base.uk"/>
+        <field name="fecha_nacimiento">1948</field>
+        <field name="biografia">Escritor británico de fantasía humorística, autor de la saga Mundodisco.</field>
+    </record>
+    <record id="autor_gaiman" model="bibliotecaunoamuchos.autor">
+        <field name="name">Neil Gaiman</field>
+        <field name="nacionalidad_id" ref="base.uk"/>
+        <field name="fecha_nacimiento">1960</field>
+        <field name="biografia">Escritor británico de novela fantástica, cómic e infantil.</field>
+    </record>
+
+    <!-- ========== LIBROS ==========
+         autor_id y editorial_id son Many2one: se enlazan con ref. -->
+    <record id="libro_quijote" model="bibliotecaunoamuchos.libro">
+        <field name="name">Don Quijote de la Mancha</field>
+        <field name="isbn">978-84-0000-001-1</field>
+        <field name="anio_publicacion">1605</field>
+        <field name="paginas">1376</field>
+        <field name="precio">18.95</field>
+        <field name="genero">novela</field>
+        <field name="editorial_id" ref="editorial_catedra"/>
+        <field name="autor_id" ref="autor_cervantes"/>
+        <field name="sinopsis">Un hidalgo enloquece leyendo libros de caballerías y sale a recorrer La Mancha con su escudero Sancho Panza.</field>
+    </record>
+    <record id="libro_cien_anios" model="bibliotecaunoamuchos.libro">
+        <field name="name">Cien años de soledad</field>
+        <field name="isbn">978-84-0000-002-8</field>
+        <field name="anio_publicacion">1967</field>
+        <field name="paginas">496</field>
+        <field name="precio">10.95</field>
+        <field name="genero">novela</field>
+        <field name="editorial_id" ref="editorial_debolsillo"/>
+        <field name="autor_id" ref="autor_garcia_marquez"/>
+        <field name="sinopsis">La historia de la familia Buendía a lo largo de siete generaciones en el pueblo de Macondo.</field>
+    </record>
+    <record id="libro_casa_espiritus" model="bibliotecaunoamuchos.libro">
+        <field name="name">La casa de los espíritus</field>
+        <field name="isbn">978-84-0000-003-5</field>
+        <field name="anio_publicacion">1982</field>
+        <field name="paginas">512</field>
+        <field name="precio">20.90</field>
+        <field name="genero">novela</field>
+        <field name="editorial_id" ref="editorial_plaza"/>
+        <field name="autor_id" ref="autor_allende"/>
+        <field name="sinopsis">Saga de la familia Trueba durante varias generaciones en un país latinoamericano.</field>
+    </record>
+    <record id="libro_mort" model="bibliotecaunoamuchos.libro">
+        <field name="name">Mort</field>
+        <field name="isbn">978-84-0000-004-2</field>
+        <field name="anio_publicacion">1987</field>
+        <field name="paginas">288</field>
+        <field name="precio">16.95</field>
+        <field name="genero">fantasia</field>
+        <field name="editorial_id" ref="editorial_timunmas"/>
+        <field name="autor_id" ref="autor_pratchett"/>
+        <field name="sinopsis">La Muerte toma como aprendiz a un joven llamado Mort, que pronto empieza a cometer errores.</field>
+    </record>
+    <record id="libro_coraline" model="bibliotecaunoamuchos.libro">
+        <field name="name">Coraline</field>
+        <field name="isbn">978-84-0000-005-9</field>
+        <field name="anio_publicacion">2002</field>
+        <field name="paginas">160</field>
+        <field name="precio">12.00</field>
+        <field name="genero">infantil</field>
+        <field name="editorial_id" ref="editorial_salamandra"/>
+        <field name="autor_id" ref="autor_gaiman"/>
+        <field name="sinopsis">Coraline descubre una puerta en su nueva casa que lleva a una versión inquietante de su propio hogar.</field>
+    </record>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_biblioteca_autor_tree" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.autor.tree</field>
+        <field name="model">bibliotecaunoamuchos.autor</field>
+        <field name="arch" type="xml">
+            <tree string="Autores">
+                <field name="name"/>
+                <field name="nacionalidad_id"/>
+                <field name="fecha_nacimiento"/>
+                <field name="num_libros"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_autor_form" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.autor.form</field>
+        <field name="model">bibliotecaunoamuchos.autor</field>
+        <field name="arch" type="xml">
+            <form string="Autor">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Nombre del autor"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nacionalidad_id"/>
+                            <field name="fecha_nacimiento"/>
+                        </group>
+                        <group>
+                            <field name="num_libros"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Libros">
+                            <field name="libro_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="editorial_id"/>
+                                    <field name="anio_publicacion"/>
+                                    <field name="genero"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Biografía">
+                            <field name="biografia"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_autor_search" model="ir.ui.view">
+        <field name="name">bibliotecaunoamuchos.autor.search</field>
+        <field name="model">bibliotecaunoamuchos.autor</field>
+        <field name="arch" type="xml">
+            <search string="Buscar autores">
+                <field name="name"/>
+                <field name="nacionalidad_id"/>
+                <field name="libro_ids" string="Libro"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_nacionalidad" string="Nacionalidad" context="{'group_by': 'nacionalidad_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_autor" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">bibliotecaunoamuchos.autor</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer autor</p>
+        </field>
+    </record>
+</odoo>

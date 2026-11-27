@@ -11,7 +11,8 @@ services:
       - POSTGRES_PASSWORD=myodoo
     ports:
       - '127.0.0.1:2222:22'
-      - '8070:8069'
+      - '8070:8069'          # Odoo 19
+      - '8072:8073'          # Odoo 13  ← NUEVO
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
@@ -25,6 +26,8 @@ services:
       - mydb
     network_mode: 'service:mydb'
     restart: unless-stopped
+    # Odoo 19 verá todas las BD EXCEPTO las que empiecen por odoo13
+    command: ["--db-filter=^(?!odoo13).*$$"]
     environment:
       - HOST=localhost
       #- HOST=mydb
@@ -33,6 +36,24 @@ services:
     volumes:
       - ./addons:/mnt/extra-addons
       - odoo_data:/var/lib/odoo
+
+  web13:                     # Odoo 13  ← NUEVO
+    image: odoo:13.0
+    container_name: odoo13
+    depends_on:
+      - mydb
+    network_mode: 'service:mydb'
+    restart: unless-stopped
+    # Puerto interno 8073 y solo BD que empiecen por odoo13
+    command: ["--http-port=8073", "--db-filter=^odoo13.*$$"]
+    environment:
+      - HOST=localhost
+      - USER=odoo
+      - PASSWORD=myodoo
+    volumes:
+      - ./addons13:/mnt/extra-addons
+      - odoo13_data:/var/lib/odoo      # filestore propio
+
 
   cliente:
     image: postgres:15
@@ -61,6 +82,7 @@ volumes:
   pgdata:
   pgadmin_data:
   odoo_data:
+  odoo13_data:               # ← NUEVO
 
 networks:
   backend:
