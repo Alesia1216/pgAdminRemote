@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú raíz (aparece como aplicación). Solo lo ve el grupo Administrador. -->
+    <menuitem id="menu_bibliotecamuchosmuchos_root"
+              name="Biblioteca N:M"
+              web_icon="bibliotecamuchosmuchos,static/description/icon.png"
+              groups="group_bibliotecamuchosmuchos_admin"
+              sequence="11"/>
+
+    <menuitem id="menu_bibliotecamuchosmuchos_libro"
+              name="Libros"
+              parent="menu_bibliotecamuchosmuchos_root"
+              action="action_bibliotecamuchosmuchos_libro"
+              sequence="10"/>
+
+    <menuitem id="menu_bibliotecamuchosmuchos_autor"
+              name="Autores"
+              parent="menu_bibliotecamuchosmuchos_root"
+              action="action_bibliotecamuchosmuchos_autor"
+              sequence="20"/>
+</odoo>

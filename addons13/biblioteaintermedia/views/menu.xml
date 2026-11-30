@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú raíz (aparece como aplicación). Solo lo ve el grupo Administrador. -->
+    <!--     En el primero menuitem : groups="group_bibliotecaintermedia_admin" -->
+    <menuitem id="menu_bibliotecaintermedia_root"
+              name="Biblioteca Intermedia"
+              web_icon="bibliotecaintermedia,static/description/icon.png"
+              sequence="11"/>
+
+    <menuitem id="menu_bibliotecaintermedia_libro"
+              name="Libros"
+              parent="menu_bibliotecaintermedia_root"
+              action="action_bibliotecaintermedia_libro"
+              sequence="10"/>
+
+    <menuitem id="menu_bibliotecaintermedia_autor"
+              name="Autores"
+              parent="menu_bibliotecaintermedia_root"
+              action="action_bibliotecaintermedia_autor"
+              sequence="20"/>
+
+    <menuitem id="menu_bibliotecaintermedia_intermedia"
+              name="Relacion intermedia"
+              parent="menu_bibliotecaintermedia_root"
+              action="action_bibliotecaintermedia_intermedia"
+              sequence="30"/>
+</odoo>

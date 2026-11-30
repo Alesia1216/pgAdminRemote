@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de lista -->
+    <record id="view_bibliotecaintermedia_intermedia_tree" model="ir.ui.view">
+        <field name="name">bibliotecaintermedia.intermedia.tree</field>
+        <field name="model">bibliotecaintermedia.intermedia</field>
+        <field name="arch" type="xml">
+            <tree string="intermedias">
+                <field name="libro_id"/>
+                <field name="autor_id"/>
+                <field name="fecha_publicacion"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="view_bibliotecaintermedia_intermedia_form" model="ir.ui.view">
+        <field name="name">bibliotecaintermedia.intermedia.form</field>
+        <field name="model">bibliotecaintermedia.intermedia</field>
+        <field name="arch" type="xml">
+             <form string="Intermedia">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Relacion intermedia entre autor y libro"/></h1>
+                    </div>
+                    <group>
+                        <group string="Publicación">
+                            <!-- Many2many mostrado como etiquetas -->
+                            <field name="libro_id" widget="many2many_tags"/>
+                            <field name="autor_id" widget="many2many_tags"/>
+                            <field name="fecha_publicacion" options="{'datepicker': {'warn_future': true}}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción que abre las vistas -->
+    <record id="action_bibliotecaintermedia_intermedia" model="ir.actions.act_window">
+        <field name="name">Relacion intermedia</field>
+        <field name="res_model">bibliotecaintermedia.intermedia</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea la primera relacion intermedia</p>
+        </field>
+    </record>
+</odoo>

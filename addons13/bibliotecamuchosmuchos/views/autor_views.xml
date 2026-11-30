@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de lista -->
+    <record id="view_bibliotecamuchosmuchos_autor_tree" model="ir.ui.view">
+        <field name="name">bibliotecamuchosmuchos.autor.tree</field>
+        <field name="model">bibliotecamuchosmuchos.autor</field>
+        <field name="arch" type="xml">
+            <tree string="Autores">
+                <field name="name"/>
+                <field name="nacionalidad_id"/>
+                <field name="fecha_nacimiento"/>
+                <field name="num_libros"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="view_bibliotecamuchosmuchos_autor_form" model="ir.ui.view">
+        <field name="name">bibliotecamuchosmuchos.autor.form</field>
+        <field name="model">bibliotecamuchosmuchos.autor</field>
+        <field name="arch" type="xml">
+            <form string="Autor">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Nombre del autor"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nacionalidad_id"/>
+                            <field name="fecha_nacimiento"/>
+                        </group>
+                        <group>
+                            <field name="email" widget="email"/>
+                            <field name="num_libros"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <!-- Many2many mostrado como lista: botón "Añadir una línea"
+                             para elegir libros existentes -->
+                        <page string="Libros">
+                            <field name="libro_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="editorial"/>
+                                    <field name="anio_publicacion"/>
+                                    <field name="genero"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Biografía">
+                            <field name="biografia"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción que abre las vistas -->
+    <record id="action_bibliotecamuchosmuchos_autor" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">bibliotecamuchosmuchos.autor</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer autor</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bibliotecaintermedia_autor_admin,bibliotecaintermedia.autor admin,model_bibliotecaintermedia_autor,group_bibliotecaintermedia_admin,1,1,1,1
+access_bibliotecaintermedia_libro_admin,bibliotecaintermedia.libro admin,model_bibliotecaintermedia_libro,group_bibliotecaintermedia_admin,1,1,1,1
+access_bibliotecaintermedia_intermedia_admin,bibliotecaintermedia.intermedia admin,model_bibliotecaintermedia_intermedia,group_bibliotecaintermedia_admin,1,1,1,1

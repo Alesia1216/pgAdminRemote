@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Autores -->
+    <record id="autor_pratchett" model="bibliotecamuchosmuchos.autor">
+        <field name="name">Terry Pratchett</field>
+        <field name="nacionalidad_id" ref="base.uk"/>
+    </record>
+    <record id="autor_gaiman" model="bibliotecamuchosmuchos.autor">
+        <field name="name">Neil Gaiman</field>
+        <field name="nacionalidad_id" ref="base.uk"/>
+    </record>
+    <record id="autor_asimov" model="bibliotecamuchosmuchos.autor">
+        <field name="name">Isaac Asimov</field>
+        <field name="nacionalidad_id" ref="base.us"/>
+    </record>
+    <record id="autor_silverberg" model="bibliotecamuchosmuchos.autor">
+        <field name="name">Robert Silverberg</field>
+        <field name="nacionalidad_id" ref="base.us"/>
+    </record>
+    <record id="autor_laforet" model="bibliotecamuchosmuchos.autor">
+        <field name="name">Carmen Laforet</field>
+        <field name="nacionalidad_id" ref="base.es"/>
+    </record>
+
+    <!-- Libros. autor_ids se rellena con el comando (6, 0, [ids]) -->
+    <record id="libro_buenos_presagios" model="bibliotecamuchosmuchos.libro">
+        <field name="name">Buenos presagios</field>
+        <field name="editorial">Timun Mas</field>
+        <field name="anio_publicacion">1990</field>
+        <field name="genero">fantasia</field>
+        <field name="precio">19.95</field>
+        <field name="autor_ids" eval="[(6, 0, [ref('autor_pratchett'), ref('autor_gaiman')])]"/>
+    </record>
+    <record id="libro_mundodisco" model="bibliotecamuchosmuchos.libro">
+        <field name="name">El color de la magia</field>
+        <field name="editorial">Debolsillo</field>
+        <field name="anio_publicacion">1983</field>
+        <field name="genero">fantasia</field>
+        <field name="precio">10.95</field>
+        <field name="autor_ids" eval="[(6, 0, [ref('autor_pratchett')])]"/>
+    </record>
+    <record id="libro_anochecer" model="bibliotecamuchosmuchos.libro">
+        <field name="name">Anochecer</field>
+        <field name="editorial">Ediciones B</field>
+        <field name="anio_publicacion">1990</field>
+        <field name="genero">novela</field>
+        <field name="precio">14.50</field>
+        <field name="autor_ids" eval="[(6, 0, [ref('autor_asimov'), ref('autor_silverberg')])]"/>
+    </record>
+    <record id="libro_fundacion" model="bibliotecamuchosmuchos.libro">
+        <field name="name">Fundación</field>
+        <field name="editorial">Debolsillo</field>
+        <field name="anio_publicacion">1951</field>
+        <field name="genero">novela</field>
+        <field name="precio">12.95</field>
+        <field name="autor_ids" eval="[(6, 0, [ref('autor_asimov')])]"/>
+    </record>
+    <record id="libro_nada" model="bibliotecamuchosmuchos.libro">
+        <field name="name">Nada</field>
+        <field name="editorial">Destino</field>
+        <field name="anio_publicacion">1945</field>
+        <field name="genero">novela</field>
+        <field name="precio">15.00</field>
+        <field name="autor_ids" eval="[(6, 0, [ref('autor_laforet')])]"/>
+    </record>
+</odoo>

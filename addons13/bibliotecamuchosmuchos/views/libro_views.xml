@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de lista -->
+    <record id="view_bibliotecamuchosmuchos_libro_tree" model="ir.ui.view">
+        <field name="name">bibliotecamuchosmuchos.libro.tree</field>
+        <field name="model">bibliotecamuchosmuchos.libro</field>
+        <field name="arch" type="xml">
+            <tree string="Libros">
+                <field name="name"/>
+                <field name="autor_ids" widget="many2many_tags"/>
+                <field name="editorial"/>
+                <field name="genero"/>
+                <field name="anio_publicacion"/>
+                <field name="precio" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="view_bibliotecamuchosmuchos_libro_form" model="ir.ui.view">
+        <field name="name">bibliotecamuchosmuchos.libro.form</field>
+        <field name="model">bibliotecamuchosmuchos.libro</field>
+        <field name="arch" type="xml">
+            <form string="Libro">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Título del libro"/></h1>
+                    </div>
+                    <group>
+                        <group string="Publicación">
+                            <!-- Many2many mostrado como etiquetas -->
+                            <field name="autor_ids" widget="many2many_tags"/>
+                            <field name="num_autores"/>
+                            <field name="editorial"/>
+                            <field name="isbn"/>
+                            <field name="anio_publicacion"/>
+                        </group>
+                        <group string="Detalles">
+                            <field name="genero"/>
+                            <field name="paginas"/>
+                            <field name="precio"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sinopsis">
+                            <field name="sinopsis"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción que abre las vistas -->
+    <record id="action_bibliotecamuchosmuchos_libro" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">bibliotecamuchosmuchos.libro</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer libro</p>
+        </field>
+    </record>
+</odoo>
