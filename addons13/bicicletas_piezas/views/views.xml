@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="bicicleta_view_tree" model="ir.ui.view">
+        <field name="name">bicicletas_piezas.bicicleta.view.tree</field>
+        <field name="model">bicicletas_piezas.bicicleta</field>
+        <field name="arch" type="xml">
+            <tree string="Bicicletas">
+                <field name="name"/>
+                <field name="marca"/>
+                <field name="fecha_compra"/>
+                <field name="es_segunda_mano"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="bicicleta_view_form" model="ir.ui.view">
+        <field name="name">bicicletas_piezas.bicicleta.view.form</field>
+        <field name="model">bicicletas_piezas.bicicleta</field>
+        <field name="arch" type="xml">
+            <form string="Bicicleta">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="marca"/>
+                        <field name="fecha_compra"/>
+                        <field name="es_segunda_mano"/>
+                    </group>
+                    <notebook>
+                        <page string="Piezas">
+                            <field name="pieza_ids"/>
+                        </page>
+                        <page string="Observaciones">
+                            <field name="observaciones"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="pieza_view_tree" model="ir.ui.view">
+        <field name="name">bicicletas_piezas.pieza.view.tree</field>
+        <field name="model">bicicletas_piezas.pieza</field>
+        <field name="arch" type="xml">
+            <tree string="Piezas">
+                <field name="name"/>
+                <field name="tipo"/>
+                <field name="comodidad"/>
+                <field name="precio"/>
+                <field name="bicicleta_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="pieza_view_form" model="ir.ui.view">
+        <field name="name">bicicletas_piezas.pieza.view.form</field>
+        <field name="model">bicicletas_piezas.pieza</field>
+        <field name="arch" type="xml">
+            <form string="Pieza">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="tipo"/>
+                        <field name="comodidad" attrs="{'invisible': [('tipo', 'not in', ['sillin'])]}"/>
+                        <field name="precio"/>
+                    </group>
+                    <separator string="Es de..."/>
+                    <group>
+                        <field name="bicicleta_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="pieza_view_calendar" model="ir.ui.view">
+        <field name="name">bicicletas_piezas.bicicleta.view.calendar</field>
+        <field name="model">bicicletas_piezas.bicicleta</field>
+        <field name="arch" type="xml">
+            <calendar string="Comprada" date_start="fecha_compra" mode="month">
+                <field name="name"/>
+                <field name="pieza_ids"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="bicicleta_action" model="ir.actions.act_window">
+        <field name="name">Bicicletas</field>
+        <field name="res_model">bicicletas_piezas.bicicleta</field>
+        <field name="view_mode">tree,form,calendar</field>
+    </record>
+
+    <record id="pieza_action" model="ir.actions.act_window">
+        <field name="name">Piezas</field>
+        <field name="res_model">bicicletas_piezas.pieza</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_root" name="Bicicletas"/>
+    <menuitem id="menu_bicicleta" name="Bicicletas" parent="menu_root" action="bicicleta_action"/>
+    <menuitem id="menu_pieza" name="Piezas" parent="menu_root" action="pieza_action"/>
+
+</odoo>

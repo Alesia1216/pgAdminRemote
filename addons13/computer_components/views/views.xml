@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="computer_view_tree" model="ir.ui.view">
+        <field name="name">computer_components.computer.view.tree</field>
+        <field name="model">computer_components.computer</field>
+        <field name="arch" type="xml">
+            <tree string="Ordenadores">
+                <field name="name"/>
+                <field name="marca"/>
+                <field name="fecha_compra"/>
+                <field name="es_portatil"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="computer_view_form" model="ir.ui.view">
+        <field name="name">computer_components.computer.view.form</field>
+        <field name="model">computer_components.computer</field>
+        <field name="arch" type="xml">
+            <form string="Ordenador">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="marca"/>
+                        <field name="fecha_compra"/>
+                        <field name="es_portatil"/>
+                        <field name="horas_autonomia" attrs="{'invisible': [('es_portatil', '=', False)], 'required': [('es_portatil', '=', True)]}"/>
+                    </group>
+                    <notebook>
+                        <page string="Componentes">
+                            <field name="componente_ids"/>
+                        </page>
+                        <page string="Observaciones">
+                            <field name="observaciones"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="component_view_tree" model="ir.ui.view">
+        <field name="name">computer_components.component.view.tree</field>
+        <field name="model">computer_components.component</field>
+        <field name="arch" type="xml">
+            <tree string="Componentes">
+                <field name="name"/>
+                <field name="tipo"/>
+                <field name="capacidad_gb"/>
+                <field name="precio"/>
+                <field name="fecha_instalacion"/>
+                <field name="ordenador_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="component_view_form" model="ir.ui.view">
+        <field name="name">computer_components.component.view.form</field>
+        <field name="model">computer_components.component</field>
+        <field name="arch" type="xml">
+            <form string="Componente">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="tipo"/>
+                        <field name="capacidad_gb" attrs="{'invisible': [('tipo', 'not in', ['ram', 'disco'])]}"/>
+                        <field name="precio"/>
+                    </group>
+                    <separator string="Instalación"/>
+                    <group>
+                        <field name="ordenador_id"/>
+                        <field name="fecha_instalacion"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="component_view_calendar" model="ir.ui.view">
+        <field name="name">computer_components.component.view.calendar</field>
+        <field name="model">computer_components.component</field>
+        <field name="arch" type="xml">
+            <calendar string="Instalaciones" date_start="fecha_instalacion" mode="month">
+                <field name="name"/>
+                <field name="ordenador_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="computer_action" model="ir.actions.act_window">
+        <field name="name">Ordenadores</field>
+        <field name="res_model">computer_components.computer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="component_action" model="ir.actions.act_window">
+        <field name="name">Componentes</field>
+        <field name="res_model">computer_components.component</field>
+        <field name="view_mode">tree,form,calendar</field>
+    </record>
+
+    <menuitem id="menu_root" name="Ordenadores"/>
+    <menuitem id="menu_computer" name="Ordenadores" parent="menu_root" action="computer_action"/>
+    <menuitem id="menu_component" name="Componentes" parent="menu_root" action="component_action"/>
+
+</odoo>

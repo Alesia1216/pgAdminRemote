@@ -1,0 +1,289 @@
+<odoo>
+  <data>
+
+    <!-- ===================== PARQUE ===================== -->
+
+    <record model="ir.ui.view" id="bomberos_parque_tree">
+      <field name="name">bomberos.parque.tree</field>
+      <field name="model">bomberos.parque</field>
+      <field name="arch" type="xml">
+        <tree decoration-warning="completo">
+          <field name="name"/>
+          <field name="localidad"/>
+          <field name="telefono"/>
+          <field name="max_camiones"/>
+          <field name="num_camiones"/>
+          <field name="total_bomberos"/>
+          <field name="completo"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_parque_form">
+      <field name="name">bomberos.parque.form</field>
+      <field name="model">bomberos.parque</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <div class="oe_title">
+              <label for="name"/>
+              <h1><field name="name" placeholder="Nombre del parque"/></h1>
+            </div>
+            <group>
+              <group string="Datos generales">
+                <field name="localidad"/>
+                <field name="telefono"/>
+              </group>
+              <group string="Capacidad">
+                <field name="max_camiones"/>
+                <field name="num_camiones" readonly="1"/>
+                <field name="total_bomberos" readonly="1"/>
+                <field name="completo" readonly="1"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Camiones">
+                <field name="camiones_ids">
+                  <tree>
+                    <field name="name"/>
+                    <field name="tipo"/>
+                    <field name="estado"/>
+                    <field name="num_bomberos"/>
+                    <field name="plazas_libres"/>
+                    <field name="operativo"/>
+                  </tree>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_parque_search">
+      <field name="name">bomberos.parque.search</field>
+      <field name="model">bomberos.parque</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="localidad"/>
+          <filter name="filter_completo" string="Completos" domain="[('completo', '=', True)]"/>
+          <filter name="filter_no_completo" string="Con hueco" domain="[('completo', '=', False)]"/>
+          <group expand="0" string="Agrupar por">
+            <filter name="group_localidad" string="Localidad" context="{'group_by': 'localidad'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="bomberos_parque_action">
+      <field name="name">Parques</field>
+      <field name="res_model">bomberos.parque</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- ===================== CAMIÓN ===================== -->
+
+    <record model="ir.ui.view" id="bomberos_camion_tree">
+      <field name="name">bomberos.camion.tree</field>
+      <field name="model">bomberos.camion</field>
+      <field name="arch" type="xml">
+        <tree decoration-danger="not operativo and estado != 'mantenimiento'"
+              decoration-warning="estado == 'mantenimiento'">
+          <field name="name"/>
+          <field name="tipo"/>
+          <field name="estado"/>
+          <field name="parque_id"/>
+          <field name="plazas"/>
+          <field name="num_bomberos"/>
+          <field name="plazas_libres"/>
+          <field name="capacidad_agua"/>
+          <field name="fecha_revision"/>
+          <field name="operativo"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_camion_form">
+      <field name="name">bomberos.camion.form</field>
+      <field name="model">bomberos.camion</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button name="action_disponible" type="object" string="Poner disponible"/>
+            <button name="action_en_servicio" type="object" string="Poner en servicio" class="btn-primary"/>
+            <button name="action_mantenimiento" type="object" string="Mandar a mantenimiento"/>
+            <button name="action_vaciar_dotacion" type="object" string="Vaciar dotación"
+                    confirm="¿Seguro que quieres quitar todos los bomberos de este camión?"/>
+            <field name="estado" widget="statusbar"/>
+          </header>
+          <sheet>
+            <div class="oe_title">
+              <label for="name"/>
+              <h1><field name="name" placeholder="Matrícula"/></h1>
+            </div>
+            <group>
+              <group string="Características">
+                <field name="tipo"/>
+                <field name="plazas"/>
+                <field name="capacidad_agua"/>
+                <field name="fecha_revision"/>
+              </group>
+              <group string="Situación">
+                <field name="parque_id"/>
+                <field name="num_bomberos" readonly="1"/>
+                <field name="plazas_libres" readonly="1"
+                       decoration-bf="1"
+                       decoration-danger="plazas_libres == 0"
+                       decoration-success="plazas_libres &gt; 0"/>
+                <field name="operativo" readonly="1"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Dotación">
+                <field name="bomberos_ids">
+                  <tree>
+                    <field name="name"/>
+                    <field name="categoria"/>
+                    <field name="edad"/>
+                    <field name="anyos_servicio"/>
+                  </tree>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_camion_search">
+      <field name="name">bomberos.camion.search</field>
+      <field name="model">bomberos.camion</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="parque_id"/>
+          <filter name="filter_operativo" string="Operativos" domain="[('operativo', '=', True)]"/>
+          <filter name="filter_no_operativo" string="No operativos" domain="[('operativo', '=', False)]"/>
+          <separator/>
+          <filter name="filter_disponible" string="Disponibles" domain="[('estado', '=', 'disponible')]"/>
+          <filter name="filter_servicio" string="En servicio" domain="[('estado', '=', 'en_servicio')]"/>
+          <group expand="0" string="Agrupar por">
+            <filter name="group_tipo" string="Tipo" context="{'group_by': 'tipo'}"/>
+            <filter name="group_estado" string="Estado" context="{'group_by': 'estado'}"/>
+            <filter name="group_parque" string="Parque" context="{'group_by': 'parque_id'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_camion_calendar">
+      <field name="name">bomberos.camion.calendar</field>
+      <field name="model">bomberos.camion</field>
+      <field name="arch" type="xml">
+        <calendar string="Revisiones de camiones" date_start="fecha_revision" color="parque_id" mode="month">
+          <field name="name"/>
+          <field name="tipo"/>
+          <field name="parque_id"/>
+        </calendar>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="bomberos_camion_action">
+      <field name="name">Camiones</field>
+      <field name="res_model">bomberos.camion</field>
+      <field name="view_mode">tree,form,calendar</field>
+    </record>
+
+
+    <!-- ===================== BOMBERO ===================== -->
+
+    <record model="ir.ui.view" id="bomberos_bombero_tree">
+      <field name="name">bomberos.bombero.tree</field>
+      <field name="model">bomberos.bombero</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="dni"/>
+          <field name="edad"/>
+          <field name="categoria"/>
+          <field name="anyos_servicio"/>
+          <field name="camion_id"/>
+          <field name="parque_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_bombero_form">
+      <field name="name">bomberos.bombero.form</field>
+      <field name="model">bomberos.bombero</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <field name="foto" widget="image" class="oe_avatar"/>
+            <div class="oe_title">
+              <label for="name"/>
+              <h1><field name="name" placeholder="Nombre y apellidos"/></h1>
+            </div>
+            <group>
+              <group string="Datos personales">
+                <field name="dni"/>
+                <field name="fecha_nacimiento"/>
+                <field name="edad"/>
+              </group>
+              <group string="Datos profesionales">
+                <field name="categoria"/>
+                <field name="fecha_ingreso"/>
+                <field name="anyos_servicio"/>
+              </group>
+            </group>
+            <group string="Destino">
+              <field name="camion_id"/>
+              <field name="parque_id"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="bomberos_bombero_search">
+      <field name="name">bomberos.bombero.search</field>
+      <field name="model">bomberos.bombero</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="dni"/>
+          <field name="camion_id"/>
+          <field name="parque_id"/>
+          <filter name="filter_conductor" string="Conductores" domain="[('categoria', '=', 'conductor')]"/>
+          <filter name="filter_sin_camion" string="Sin camión" domain="[('camion_id', '=', False)]"/>
+          <group expand="0" string="Agrupar por">
+            <filter name="group_categoria" string="Categoría" context="{'group_by': 'categoria'}"/>
+            <filter name="group_camion" string="Camión" context="{'group_by': 'camion_id'}"/>
+            <filter name="group_parque" string="Parque" context="{'group_by': 'parque_id'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="bomberos_bombero_action">
+      <field name="name">Bomberos</field>
+      <field name="res_model">bomberos.bombero</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- ===================== MENÚS ===================== -->
+
+    <menuitem name="Bomberos" id="bomberos_menu_root"/>
+
+    <menuitem name="Parques" id="bomberos_menu_parque" parent="bomberos_menu_root"
+              action="bomberos_parque_action" sequence="10"/>
+    <menuitem name="Camiones" id="bomberos_menu_camion" parent="bomberos_menu_root"
+              action="bomberos_camion_action" sequence="20"/>
+    <menuitem name="Bomberos" id="bomberos_menu_bombero" parent="bomberos_menu_root"
+              action="bomberos_bombero_action" sequence="30"/>
+
+  </data>
+</odoo>
